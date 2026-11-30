@@ -545,6 +545,8 @@ echo "$lr_html" | grep -q 'href="https://github.com/kourgeorge/arxiv-style"' ||
   err "links-resources/index.html: no link to github.com/kourgeorge/arxiv-style"
 echo "$lr_html" | grep -q 'href="https://huggingface.co/datasets/ibm-research/' ||
   err "links-resources/index.html: no link to huggingface.co/datasets/ibm-research"
+echo "$lr_html" | grep -q 'href="https://huggingface.co/datasets/gkour/israeli_law"' ||
+  err "links-resources/index.html: no link to huggingface.co/datasets/gkour/israeli_law"
 echo "$lr_html" | grep -q 'huggingface.co/datasets/ibm/' &&
   err "links-resources/index.html: still links to the old huggingface.co/datasets/ibm/ address"
 echo "$lr_html" | grep -q '0B1ZvWH6' &&

@@ -120,6 +120,11 @@
   url: "https://drive.google.com/file/d/10Ug4fsmUdmR8If5UMZLUW9aiPDfR5inH/view?usp=sharing"
   blurb: "My Ph.D. thesis (PDF)."
   order: 44
+- group: "Research code & data"
+  title: "Open Israeli Law dataset"
+  url: "https://huggingface.co/datasets/gkour/israeli_law"
+  blurb: "5,942 Hebrew statutes, regulations and orders from Hebrew Wikisource (about 25M tokens), for legal text generation, question answering and retrieval. CC BY-SA 4.0."
+  order: 45
 
 # 5. LaTeX templates
 - group: "LaTeX templates"
