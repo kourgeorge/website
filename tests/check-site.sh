@@ -350,6 +350,9 @@ n_news="$(echo "$news_html" | grep -o '<li class="hm-news-item">' | wc -l | tr -
 reichman_url='https://docs.google.com/presentation/d/1c64eM0zZNFOd2uVuEXeiDCLWcfzDCsHr/edit?usp=sharing'
 echo "$news_html" | grep -q "Talk at Reichman University: <a href=\"$reichman_url\"[^>]*>From Quality to Safety to Security: A Research Trajectory in AI Evaluation</a>" ||
   err "home/index.html: no Reichman University talk in the News linking to its slides"
+# T-48: the ExplAInable podcast (Hebrew) is in the News, linking to Spotify.
+echo "$news_html" | grep -q 'href="https://open.spotify.com/episode/6SsOTXAGByomLT8iUCmmhx"' ||
+  err "home/index.html: no ExplAInable podcast link in the News"
 echo "$news_html" | grep -q 'ouid=' && err "home/index.html: a News link has the personal ouid= parameter"
 n_dated="$(echo "$news_html" | grep -Eo '<li class="hm-news-item"> *<time class="hm-news-date" datetime="[0-9]{4}(-[0-9]{2})?">([A-Z][a-z]{2} )?[0-9]{4}</time>' | wc -l | tr -d ' ')"
 [ "$n_dated" -eq "$n_news" ] || err "home/index.html: only $n_dated of $n_news News items start with a date"
