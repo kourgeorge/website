@@ -35,10 +35,10 @@
   language: "TypeScript"
   order: 14
 - group: "AI safety & LLM evaluation"
-  title: "vending-bench-arena"
-  url: "https://github.com/kourgeorge/vending-bench-arena"
-  blurb: "A benchmark where an LLM agent runs a virtual vending-machine business."
-  language: "Python"
+  title: "mini-vending-bench-leaderboard"
+  url: "https://github.com/kourgeorge/mini-vending-bench-leaderboard"
+  blurb: "The leaderboard for the mini vending-machine benchmark, where LLM agents run a virtual vending business."
+  language: "HTML"
   order: 15
 
 # 2. AI agents & agent tools
