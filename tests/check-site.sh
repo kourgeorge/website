@@ -114,8 +114,8 @@ flat() { tr '\n\r' '  ' <"$SITE/$1"; }
 root_html="$(flat index.html)"
 echo "$root_html" | grep -Eqi '<meta http-equiv="refresh" content="[0-9]+; *url=/home/"' ||
   err "index.html: no meta refresh to /home/"
-echo "$root_html" | grep -qi '<link rel="canonical" href="https://www.kour.me/home"' ||
-  err "index.html: no canonical link to https://www.kour.me/home"
+echo "$root_html" | grep -qi '<link rel="canonical" href="https://www.kour.me/home/"' ||
+  err "index.html: no canonical link to https://www.kour.me/home/"
 
 # 4. Every page has a non-empty <title>.
 for f in $PAGES index.html 404.html; do
@@ -712,8 +712,20 @@ else
   done
   grep -q 'Ask George' "$ROOT/$TALK" && err "$TALK has 'Ask George' text"
   grep -Eiq '<script[^>]*src=["'"'"']?(https?:)?//' "$ROOT/$TALK" && err "$TALK loads a <script src> from the network"
-  grep -Eiq '<link[^>]*href=["'"'"']?(https?:)?//' "$ROOT/$TALK" && err "$TALK loads a <link href> from the network"
+  grep -Ei '<link[^>]*href=["'"'"']?(https?:)?//' "$ROOT/$TALK" | grep -vq 'rel="canonical"' && err "$TALK loads a <link href> from the network"
 fi
+
+# 18. T-46: the front page is indexable with the right canonical, and the
+# talk page has its own canonical.
+if [ -f "$SITE/index.html" ]; then
+  grep -qi 'noindex' "$SITE/index.html" && err "built index.html still has noindex"
+  grep -q 'rel="canonical" href="https://www.kour.me/home/"' "$SITE/index.html" \
+    || err "built index.html canonical is not https://www.kour.me/home/"
+else
+  err "missing built index.html"
+fi
+grep -q '<link rel="canonical" href="https://www.kour.me/talks/what-it-pays-attention-to/">' "$SITE/$TALK" \
+  || err "built $TALK lacks the canonical https://www.kour.me/talks/what-it-pays-attention-to/"
 
 if [ "$fail" -ne 0 ]; then
   echo "check-site: FAILED" >&2
